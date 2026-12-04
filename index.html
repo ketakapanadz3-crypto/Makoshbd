@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-audio="off">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B0D1B">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex">
+<title>A surprise for you</title>
+<meta name="description" content="Open it when you’re alone. Sound on, if you can.">
+<meta property="og:title" content="A surprise for you">
+<meta property="og:description" content="Open it when you’re alone. Sound on, if you can.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/images/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- the fonts never block the first paint: media="print" until the sheet lands (8.3); BDAY.fonts waits for it -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bungee+Hairline&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Georgian:wght@400;700&family=Shantell+Sans:wght,BNCE,INFM@700,30,100&family=Shrikhand&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee+Hairline&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Georgian:wght@400;700&family=Shantell+Sans:wght,BNCE,INFM@700,30,100&family=Shrikhand&display=swap" media="print" onload="this.media='all'" onerror="this.media='all'" data-fonts>
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee+Hairline&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Georgian:wght@400;700&family=Shantell+Sans:wght,BNCE,INFM@700,30,100&family=Shrikhand&display=swap"></noscript>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/scenes/dark.css">
+<link rel="stylesheet" href="css/scenes/record.css">
+<link rel="stylesheet" href="css/scenes/projector.css">
+<link rel="stylesheet" href="css/scenes/cake.css">
+<link rel="stylesheet" href="css/scenes/peak.css">
+<link rel="stylesheet" href="css/scenes/card.css">
+<link rel="stylesheet" href="css/scenes/curtain.css">
+</head>
+<body data-scene="dark" data-phase="ready">
+<div class="room" aria-hidden="true">
+  <i class="room__base"></i>
+  <i class="room__moon"><span class="pane-set"><i></i><i></i><i></i><i></i></span></i>
+  <i class="room__warm"></i><i class="room__candle"></i><i class="room__spill"></i><i class="room__spot"></i>
+</div>
+<svg class="festoon" aria-hidden="true" focusable="false"></svg>
+<main class="stage">
+  <div class="shot shot--table" data-shot="table" hidden inert>
+    <div class="shot-table__sign"></div>
+    <div class="shot-table__table">
+      <div class="shot-table__top" aria-hidden="true"></div>
+      <div class="shot-table__cake"></div>
+    </div>
+  </div>
+  <section class="scene scene--dark" data-root="dark" hidden></section>
+  <section class="scene scene--record" data-root="record" hidden></section>
+  <section class="scene scene--projector" data-root="projector" hidden></section>
+  <section class="scene scene--cake" data-root="cake" hidden></section>
+  <section class="scene scene--peak" data-root="peak" hidden></section>
+  <section class="scene scene--card" data-root="card" hidden></section>
+  <section class="scene scene--curtain" data-root="curtain" hidden></section>
+</main>
+<canvas class="fx" aria-hidden="true"></canvas>
+<div class="ui-layer">
+  <div class="scene-ui scene-ui--dark" data-ui="dark" hidden><div class="dock"></div></div>
+  <div class="scene-ui scene-ui--record" data-ui="record" hidden><div class="dock"></div></div>
+  <div class="scene-ui scene-ui--projector" data-ui="projector" hidden><div class="dock"></div></div>
+  <div class="scene-ui scene-ui--cake" data-ui="cake" hidden><div class="dock"></div></div>
+  <div class="scene-ui scene-ui--peak" data-ui="peak" hidden><div class="dock"></div></div>
+  <div class="scene-ui scene-ui--card" data-ui="card" hidden><div class="dock"></div></div>
+  <div class="scene-ui scene-ui--curtain" data-ui="curtain" hidden><div class="dock"></div></div>
+</div>
+<header class="chrome is-off">
+  <p class="slate"></p>
+  <p class="chrome__hint" hidden></p>
+  <button class="music-toggle" type="button" data-action="toggle-music" data-state="paused" hidden>
+    <span class="music-toggle__disc" aria-hidden="true"></span><span class="music-toggle__label"></span>
+  </button>
+</header>
+<div class="dimmer" aria-hidden="true"></div>
+<div class="overlay" role="dialog" aria-modal="true" hidden></div>
+<div class="grain" aria-hidden="true"></div>
+<p class="sr-only" id="live" aria-live="polite"></p>
+<div class="panel-note panel-note--broken" role="alert" hidden>
+  <p>This page couldn’t start. There’s a typo in config.js. Undo your last change there and reload.</p>
+</div>
+<noscript><p class="panel-note">This surprise needs JavaScript. Please open the link in your browser.</p></noscript>
+<script src="config.js"></script>
+<script src="js/core/util.js"></script>
+<script src="js/core/cfg.js"></script>
+<script src="js/core/clock.js"></script>
+<script src="js/core/audio.js"></script>
+<script src="js/core/mic.js"></script>
+<script src="js/core/fx.js"></script>
+<script src="js/core/room.js"></script>
+<script src="js/core/ui.js"></script>
+<script src="js/core/countdown.js"></script>
+<script src="js/core/analytics.js"></script>
+<script src="js/core/director.js"></script>
+<script src="js/scenes/marquee.js"></script>
+<script src="js/scenes/dark.js"></script>
+<script src="js/scenes/record.js"></script>
+<script src="js/scenes/projector.js"></script>
+<script src="js/scenes/cake.js"></script>
+<script src="js/scenes/peak.js"></script>
+<script src="js/scenes/card.js"></script>
+<script src="js/scenes/letter.js"></script>
+<script src="js/scenes/curtain.js"></script>
+<script src="js/core/boot.js"></script>
+</body>
+</html>

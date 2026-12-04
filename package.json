@@ -1,0 +1,30 @@
+{
+  "name": "birthday",
+  "version": "3.0.0",
+  "description": "Your Name in Lights: a phone-first birthday surprise in plain HTML, CSS and JavaScript. Edit config.js, open index.html. No build step; npm is only an optional local server.",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js",
+    "lint": "node --check server.js",
+    "server-node": "http-server -p 8081"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ayusharma/birthday.git"
+  },
+  "keywords": [
+    "Birthday"
+  ],
+  "author": "Ayush Sharma",
+  "license": "WTFPL",
+  "bugs": {
+    "url": "https://github.com/ayusharma/birthday/issues"
+  },
+  "homepage": "https://github.com/ayusharma/birthday#readme",
+  "dependencies": {
+    "express": "^5.3.0",
+    "http-server": "^0.11.1"
+  }
+}
