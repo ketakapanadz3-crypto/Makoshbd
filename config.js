@@ -58,15 +58,12 @@ window.BDAY_CONFIG = {
 
   /* ---------- 6. Music ----------------------------------------------------- */
   music: {
-    src: "assets/audio/abba.mp3",   // "" = no music at all
-    volume: 0.9,                   // 0 (silent) to 1 (full)
-    // At the big moment the room sings "happy birthday dear ..." and her name
-    // lights up exactly on the name. These three numbers fit hbd.mp3 only.
-    // Using another song? Leave them alone: when your song is a different
-    // length, the page notices and restarts your song from the top instead.
-    nameAt: 50.36,                 // the second where hbd.mp3 sings the name
-    beat: 0.673,                   // seconds per beat (89 beats a minute)
-    songLength: 77.45              // how long hbd.mp3 is, in seconds
+    src: "assets/audio/abba.mp3",
+    mayaSrc: "assets/audio/maya.mp3",
+    volume: 0.9,
+    nameAt: 0,
+    beat: 0.673,
+    songLength: 0
   },
 
   /* ---------- 7. Your message ---------------------------------------------- */
@@ -75,33 +72,33 @@ window.BDAY_CONFIG = {
   // No empty lines at all? Then the lines are grouped into cards of about 3.
   // Every word is shown exactly as you type it.
   message: `
-დღესაც ისეთივე ლამაზი დღეა, როგორც სხვები ერთად ყოფნის, ოღონდ ცოტა უფრო განსაკუთრებული.
+დღეს რაღაც საეჭვოდ კარგი დღეა.
 
-იმიტომ რომ 7 დეკემბერია და ჩვეულებრივი კი არაა, არაჩვეულებრივი დღეა.
+არა, შემთხვევით არაფერი ხდება.
 
-ყოველთვის განსაკუთრებული უნდა იყოს.
+7 დეკემბერია და მიზეზიც საკმაოდ სერიოზულია.
 
-და ჩვენ, დაქალების წარმომადგენლებმა, რაღაცით მაინც ყოველთვის უნდა ვაქციოთ შენთვის გამორჩეულად.
+ერთი ჩვენი საყვარელი ადამიანი კიდევ ერთი წლით უფრო ლეგენდარული გახდა.
 
-მზად ხარ?
+და ჩვენ, როგორც ამ ამბის უშუალო მონაწილეები…
 
-ჯერ კარგად გაიაზრე, რომ გაინტერესებს, რითი შეგვიძლია ვაქციოთ გამორჩეულად?!
+ვერ დავუშვებდით, ამ დღეს ჩვეულებრივად ჩაევლო.
 
-ჩვენი არსებობით?
+ალბათ ფიქრობ, ახლა რას მიპირებენო?
 
-ეგ შენი ყოველდღიური მონაპოვარია.
+ჯერ ადრეა დასკვნების გამოტანა….
 
-შემდეგი ვერსია შენი იყოს….
+თუმცა ერთი რამ ზუსტად ვიცით:
 
-ახლა ჩვენი ჯერია….
+შენთვის კარგი ამბების მოფიქრება ჩვენი საქმეა
 
-სრული მზადყოფნა!
+სრული მზადყოფნა.
 
-მთელი გულით!
+მთელი გულით.
 
-შენზე ფიქრით..!
+შენზე ფიქრით.
 
-ერთად ყოფნისთვის!
+ერთად ყოფნისთვის.
 
 დაბადების დღეს გილოცავთ!
 `,
@@ -206,7 +203,7 @@ window.BDAY_CONFIG = {
       fileName: "a-letter-for-{name}"
     },
     curtain: {                                            // scene 7: one light stays on
-      direction: "(The show’s over. One light stays on for you.)",
+      direction: "„ჩვენ ყოველთვის ერთად ვიქნებით, ჩემო მაია“ 🎶",
       title: "Happy birthday, {name}.",
       playbill: "Opening night · {date} · {time}",
       credit: "Lights, music and words by {from}.",

@@ -559,7 +559,6 @@
     back = 'wish';
     if (!reduced()) BDAY.director.shotState('table', 'pushed', { ms: 2400 });
     BDAY.ui.chrome.mode('dim');
-    if (fromEntry) BDAY.audio.hush(0); else BDAY.audio.hush(3000, { cut: 'start' });
     wishLine(false);
     offerMic = BDAY.mic.available();
     R.holdSlot.hidden = false;
@@ -586,6 +585,7 @@
     if (gone || !C.isCurrent()) return;
     gone = true;
     BDAY.mic.stop();
+    if (BDAY.audio && typeof BDAY.audio.switchToMaya === 'function') BDAY.audio.switchToMaya();
     if (longerId) { C.cancel(longerId); longerId = 0; }
     if (C.phase() !== 'blowing') C.phase('blowing');
     kMic = 0;

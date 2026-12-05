@@ -312,7 +312,6 @@
     BDAY.room.cue('spot');
     if (BDAY.sign && typeof BDAY.sign.glow === 'function') BDAY.sign.glow(0.3);   // one static frame behind the cards
     BDAY.ui.chrome.mode('on');
-    BDAY.audio.switch('assets/audio/maya.mp3', 0.9, 1000);
     BDAY.state.card = { n: 1, total: total() };
     ctx.at(400, function () {
       deck.style.opacity = '';

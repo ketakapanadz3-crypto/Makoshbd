@@ -112,8 +112,7 @@
   function start(ctx) {
     if (S.started) return;
     S.started = true;
-    BDAY.audio.start(0).then(function (ok) {
-      if (!ctx.isCurrent()) return;
+    BDAY.audio.start().then(function (ok) {
       S.result = !!ok;
       note(ctx);
     });
@@ -155,14 +154,12 @@
       R.rig.classList.remove('is-down', 'is-spinning');
       BDAY.room.cue('warm');
       if (ctx.reduced) R.rig.classList.add('is-down');   // the arm is already down; the platter never turns
+      ctx.on(BDAY, 'audio', function () { note(ctx); });
       var at = function (ms, fn) { S.seq.push(ctx.at(ms, fn)); };
       at(600, function () { R.rig.classList.add('is-down', 'is-spinning'); });
-      at(1200, function () { BDAY.sfx.play('crackle'); });
       at(2000, function () { start(ctx); });
       at(2400, function () { S.due = true; note(ctx); });
       at(4600, function () { tape(ctx); });
-      /* "Play music" up top after a refusal, or a song that fails late: the line follows */
-      ctx.on(BDAY, 'audio', function () { if (S.key) setNote(currentKey()); });
     },
     /* rotation mid-sequence: jump to the end state (SPEC 2.0); the layout itself is all CSS */
     resize: function (ctx) {
@@ -182,10 +179,9 @@
       R.note.hidden = true;
       R.tape.hidden = true;
     },
-    /* deep links: the record left playing, so the chrome shows the music toggle */
     prepare: function () {
       R.rig.classList.add('is-down', 'is-spinning');
-      BDAY.audio.start(0);
+      BDAY.audio.start();
     }
   });
 })(window.BDAY = window.BDAY || {});

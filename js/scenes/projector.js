@@ -234,6 +234,9 @@
       if (type === 'video') {
         if (s.media.tagName !== 'VIDEO') {
           var v = U().el('video', { class: 'proj-photo', autoplay: '', loop: '', muted: '', playsinline: '', preload: 'auto' });
+          v.muted = true;
+          v.defaultMuted = true;
+          v.playsInline = true;
           s.el.replaceChild(v, s.media);
           s.media = v;
         }
@@ -413,6 +416,9 @@
         if (!e) return;
         if (e.type === 'video') {
           var v = el('video', { class: 'proj-portrait', autoplay: '', loop: '', muted: '', playsinline: '', preload: 'auto' });
+          v.muted = true;
+          v.defaultMuted = true;
+          v.playsInline = true;
           v.src = e.src;
           title.replaceChild(v, portrait);
           portrait = v;

@@ -437,7 +437,7 @@
     d = d || {};
     var st = d.state, showToggle = st !== 'missing' && (!!d.everPlayed || st === 'blocked');
     if (hintEl) {
-      if (showToggle) hintEl.setAttribute('hidden', '');
+      if (showToggle || st === 'missing') hintEl.setAttribute('hidden', '');
       else if (text(hintEl, 'chrome.soundHint')) hintEl.removeAttribute('hidden');
     }
     if (!toggleEl) return;
@@ -542,6 +542,7 @@
       toggleLabel = toggleEl && toggleEl.querySelector('.music-toggle__label');
       overlayEl = document.querySelector('.overlay');
       document.addEventListener('click', onClick, false);
+      document.addEventListener('pointerdown', function () { try { BDAY.audio.unlock(); } catch (err) { /* ignore */ } }, { passive: true });
       document.addEventListener('keydown', onKey, false);
       BDAY.state.step = 0;
       BDAY.state.lastAction = null;

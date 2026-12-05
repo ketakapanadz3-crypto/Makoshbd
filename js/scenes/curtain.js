@@ -68,7 +68,7 @@
       /* every part that will be on screen at 4.4 s: the lines that have words, the controls on offer */
       Array.prototype.forEach.call(c.querySelectorAll('[data-part]'), function (n) {
         var p = n.getAttribute('data-part');
-        var shown = p === 'text' ? !!n.textContent : p === 'read' ? offers(read) : true;
+        var shown = p === 'text' ? (n.querySelector('.curtain-ticket') || !!n.textContent) : p === 'read' ? offers(read) : true;
         if (shown) n.removeAttribute('hidden'); else n.setAttribute('hidden', '');
       });
       var b = c.getBoundingClientRect(), first = c.querySelector('[data-part]:not([hidden])');
@@ -157,10 +157,13 @@
   /* a line of the bill: it has held its place since the start; now it fades in (and rises 6 px, not under
      reduced motion; the title never rises) */
   function line(el, ms, rise) {
-    if (!el || el.hasAttribute('hidden') || !el.textContent) return;
+    if (!el || el.hasAttribute('hidden') || (!el.textContent && !el.querySelector('img'))) return;
     el.classList.remove(WAIT);
-    var kf = rise && !BDAY.env.reducedMotion ? [{ opacity: 0, translate: '0 6px' }, { opacity: 1, translate: '0 0' }] : [{ opacity: 0 }, { opacity: 1 }];
-    U().animate(el, kf, { ms: ms, fill: 'backwards', reduced: 'run' });
+    var isTicket = el === ticketBox;
+    var kf = isTicket && !BDAY.env.reducedMotion ?
+      [{ opacity: 0, transform: 'scale(0.96)', translate: '0 8px' }, { opacity: 1, transform: 'scale(1)', translate: '0 0' }] :
+      rise && !BDAY.env.reducedMotion ? [{ opacity: 0, translate: '0 6px' }, { opacity: 1, translate: '0 0' }] : [{ opacity: 0 }, { opacity: 1 }];
+    U().animate(el, kf, { ms: isTicket ? 700 : ms, fill: 'backwards', reduced: 'run' });
   }
   function reveal(el, o) { if (el) BDAY.ui.show(el, o); }
 
@@ -176,11 +179,14 @@
       lit = lamp.querySelector('.curtain-lit');
       root.appendChild(lamp);
 
+      ticketBox = el('div', { class: 'curtain-ticket-box', 'data-part': 'text', hidden: true },
+        el('img', { class: 'curtain-ticket', src: 'assets/images/ticket.jpg', alt: 'Ticket' })
+      );
       dir = el('p', { class: 'direction', 'data-part': 'text', hidden: true });
       title = el('p', { class: 'display display--curtain curtain-title', 'data-part': 'text', hidden: true });
       playbill = el('p', { class: 'label curtain-playbill', 'data-part': 'text', hidden: true });
       credit = el('p', { class: 'note', 'data-part': 'text', hidden: true });
-      var bill = el('div', { class: 'curtain-bill' }, dir, title, playbill, credit);
+      var bill = el('div', { class: 'curtain-bill' }, ticketBox, dir, title, playbill, credit);
       replay = ui.tape('curtain.replay', 'replay');
       read = ui.tape('card.readAll', 'read-all', { variant: 'gaffer' });
       reply = c.replyLink ? ui.linkTape(c.from ? 'curtain.reply' : 'curtain.replyNoName', c.replyLink, 'reply') : null;
@@ -205,17 +211,6 @@
         if (p && typeof p.then === 'function') p.then(null, function (err) { U().fault('scene:curtain', err); });
       }
       BDAY.room.set({ moon: 0.3, warm: 0, festoon: 0, candle: 0, spill: 0, spot: 0 });
-      /* the song fades with the room (on iOS it is cut when the room is dark). After a deep link the song may
-         still be starting: end it as soon as it plays, unless she turned it back on herself. */
-      var t0 = BDAY.clock.now(), sung = /^(playing|hushed)$/.test(BDAY.audio.state());
-      BDAY.audio.end(1600, { cut: 'end' });
-      if (!sung) {
-        ctx.on(BDAY, 'audio', function (d) {
-          if (sung || !d || d.state !== 'playing' || BDAY.state.lastAction === 'toggle-music') return;
-          sung = true;
-          BDAY.audio.end(Math.max(200, 1600 - (BDAY.clock.now() - t0)), { cut: 'end' });
-        });
-      }
       BDAY.ui.chrome.mode('dim');
       ctx.on(BDAY, 'fonts:late', function () { layout(ctx); });
       /* the cards go first (their own exit), then the table fades into the dark (1.2 s) */
@@ -233,14 +228,14 @@
         [lamp, glow, bulb, lit].forEach(function (n) { fade(n, 1, 600); });
       });
       ctx.at(2500, function () { line(ticketBox, 500, true); });
-      ctx.at(2900, function () { line(dir, 300, true); if (dir.textContent) BDAY.ui.say(dir.textContent); });
-      ctx.at(3500, function () { line(title, 400, false); });
-      ctx.at(3900, function () {
+      ctx.at(3300, function () { line(dir, 500, true); if (dir.textContent) BDAY.ui.say(dir.textContent); });
+      ctx.at(3800, function () { line(title, 400, false); });
+      ctx.at(4200, function () {
         line(playbill, 300, true);
         line(credit, 300, true);
         BDAY.ui.say(spoken([title.textContent, playbill.textContent, credit.textContent]));
       });
-      ctx.at(4500, function () {
+      ctx.at(4800, function () {
         ctx.phase('ghost');
         [read, reply, relight].forEach(function (b) { if (b && offers(b)) reveal(b); });
         reveal(replay, { focus: true });

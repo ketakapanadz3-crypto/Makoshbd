@@ -123,6 +123,7 @@
     var vol = num(m.volume), beat = num(m.beat);
     if (beat === null || beat < 0.3 || beat > 1.2) beat = 0.673;
     return { src: p.audio === '0' ? '' : str(m.src).trim(),
+      mayaSrc: p.audio === '0' ? '' : str(m.mayaSrc).trim(),
       volume: vol === null ? 0.9 : Math.max(0, Math.min(1, vol)),
       nameAt: num(m.nameAt), beat: beat, songLength: num(m.songLength) };
   }

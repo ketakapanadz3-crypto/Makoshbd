@@ -377,8 +377,6 @@
     r.sung = false;
     BDAY.state.peak.timeline = 'plain';
     BDAY.state.peak.reason = why;
-    var el = BDAY.audio.el;
-    if (r.started && el && !el.paused) BDAY.audio.hush(0);
     C.at(reducedNow() ? 300 : 1200, function () { clunk(r); });
   }
   function clunk(r) {
@@ -393,7 +391,6 @@
     U().vibrate([30, 40, 70]);
     geometry();
     BDAY.room.cue('sign', { ms: reducedNow() ? 200 : 2 * r.B * 1000 });
-    if (!r.sung) BDAY.audio.start(0);
     C.phase('writing');
     want = { kind: 'lit' };
     look('write');
@@ -656,9 +653,7 @@
       lit: false, conf: false, settled: false, chase: false, step: -1, slow: 0, panic: false, enc: null, sc: null,
       wall: null, lastCT: null, lastU: null, lastAt: 0, t1: 0 };
     stateFor(r.sung ? 'sung' : 'plain', s.reason, B, s.nameAt);
-    /* t = 0: black, silent, the chrome away, the shot back from the wish's push-in */
-    var el = BDAY.audio.el;
-    if (el && !el.paused) BDAY.audio.hush(0);
+    /* t = 0: black, the chrome away, the shot back from the wish's push-in (Maya continues uninterrupted) */
     BDAY.room.cue('black', { ms: 0 });
     BDAY.ui.chrome.mode('off');
     if (shotEl.classList.contains('is-pushed')) BDAY.director.shotState('table', 'normal', { ms: 0 });
