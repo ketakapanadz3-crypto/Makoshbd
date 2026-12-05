@@ -216,58 +216,15 @@
     for (var j = 0; j < slots.length; j++) if (slots[j].el !== shown) return slots[j];
     return slots[0];
   }
-  function configureVideo(v) {
-    if (!v || v.tagName !== 'VIDEO') return v;
-    v.autoplay = true;
-    v.loop = true;
-    v.muted = true;
-    v.defaultMuted = true;
-    v.playsInline = true;
-    v.preload = 'auto';
-    v.disableRemotePlayback = true;
-    v.setAttribute('autoplay', '');
-    v.setAttribute('loop', '');
-    v.setAttribute('muted', '');
-    v.setAttribute('playsinline', '');
-    v.setAttribute('webkit-playsinline', '');
-    v.setAttribute('preload', 'auto');
-    return v;
-  }
-  function pauseVideo(v) {
-    if (!v || v.tagName !== 'VIDEO') return;
-    try { v.pause(); } catch (err) { /* ignore */ }
-  }
-  function activeVideo() {
-    if (shown === title) return portrait && portrait.tagName === 'VIDEO' ? portrait : null;
-    for (var i = 0; i < slots.length; i++) {
-      if (slots[i].el === shown && slots[i].media && slots[i].media.tagName === 'VIDEO') return slots[i].media;
-    }
-    return null;
-  }
-  function playVideo(v) {
-    if (!v || v.tagName !== 'VIDEO') return;
-    configureVideo(v);
-    var attempt = function () {
-      if (!v || v.tagName !== 'VIDEO') return;
-      v.muted = true;
-      var p;
-      try { p = v.play(); } catch (err) { return; }
-      if (p && typeof p.catch === 'function') p.catch(noop);
-    };
-    attempt();
-    if (v.readyState < 2 || v.paused) {
-      var onReady = function () {
-        v.removeEventListener('loadeddata', onReady);
-        v.removeEventListener('canplay', onReady);
-        if (activeVideo() === v) attempt();
-      };
-      v.addEventListener('loadeddata', onReady);
-      v.addEventListener('canplay', onReady);
-    }
-  }
   function stopVideos() {
-    slots.forEach(function (s) { pauseVideo(s.media); });
-    pauseVideo(portrait);
+    slots.forEach(function (s) {
+      if (s.media && s.media.tagName === 'VIDEO') {
+        try { s.media.pause(); } catch (err) {}
+      }
+    });
+    if (portrait && portrait.tagName === 'VIDEO') {
+      try { portrait.pause(); } catch (err) {}
+    }
   }
   function assign(ctx, s, e) {
     var type = e.type || 'image';
@@ -276,15 +233,18 @@
       s.type = type;
       if (type === 'video') {
         if (s.media.tagName !== 'VIDEO') {
-          var v = configureVideo(U().el('video', { class: 'proj-photo' }));
+          var v = U().el('video', { class: 'proj-photo', autoplay: '', loop: '', muted: '', playsinline: '', 'webkit-playsinline': '', preload: 'auto' });
+          v.autoplay = true;
+          v.loop = true;
+          v.muted = true;
+          v.defaultMuted = true;
+          v.playsInline = true;
+          v.preload = 'auto';
           s.el.replaceChild(v, s.media);
           s.media = v;
-        } else {
-          configureVideo(s.media);
         }
         s.media.src = e.src;
         s.media.load();
-        if (s.el !== shown) pauseVideo(s.media);
       } else {
         if (s.media.tagName !== 'IMG') {
           var img = U().el('img', { class: 'proj-photo', alt: '', decoding: 'async' });
@@ -298,15 +258,7 @@
     var dec = s.media.tagName === 'VIDEO' ?
       new Promise(function (res) {
         if (s.media.readyState >= 1) res();
-        else {
-          var done = function () {
-            s.media.removeEventListener('loadedmetadata', done);
-            s.media.removeEventListener('loadeddata', done);
-            res();
-          };
-          s.media.addEventListener('loadedmetadata', done);
-          s.media.addEventListener('loadeddata', done);
-        }
+        else s.media.onloadedmetadata = res;
       }) :
       (s.media.decode ? s.media.decode().then(noop, noop) : Promise.resolve());
     return Promise.race([dec, ctx.wait(400)]);
@@ -386,23 +338,16 @@
     var rd = ctx.reduced, N = count(), f = res.to ? res.slot.el : title;
     k = res.to;
     place(f, res.to ? res.slot.ratio : TITLE_R);
-    if (old && old !== f) {
-      var oldV = old === title ? portrait : (slots[0] && slots[0].el === old ? slots[0].media : slots[1] && slots[1].el === old ? slots[1].media : null);
-      pauseVideo(oldV);
-      fade(old, 0, rd ? 200 : 0);
-    }
-    shown = f;
     if (res.to) {
       if (res.slot.media.tagName === 'VIDEO') {
-        playVideo(res.slot.media);
-      } else {
-        res.slot.media.alt = res.e.caption || BDAY.t('projector.photoAlt', { n: k, total: N }) || '';
+        res.slot.media.play().catch(noop);
       }
-    } else if (portrait && portrait.tagName === 'VIDEO') {
-      playVideo(portrait);
+      res.slot.media.alt = res.e.caption || BDAY.t('projector.photoAlt', { n: k, total: N }) || '';
     }
+    if (old && old !== f) fade(old, 0, rd ? 200 : 0);
     fade(f, 1, rd ? 200 : 250);
     if (!rd) light(1, 250);
+    shown = f;
     expose(f);
     ctx.phase('slide-' + k);
     state();
@@ -473,9 +418,14 @@
       BDAY.photos.portrait().then(function (e) {
         if (!e) return;
         if (e.type === 'video') {
-          var v = configureVideo(el('video', { class: 'proj-portrait' }));
+          var v = el('video', { class: 'proj-portrait', autoplay: '', loop: '', muted: '', playsinline: '', 'webkit-playsinline': '', preload: 'auto' });
+          v.autoplay = true;
+          v.loop = true;
+          v.muted = true;
+          v.defaultMuted = true;
+          v.playsInline = true;
+          v.preload = 'auto';
           v.src = e.src;
-          v.load();
           title.replaceChild(v, portrait);
           portrait = v;
         } else {
@@ -485,7 +435,6 @@
         portrait.removeAttribute('hidden');
         title.classList.remove('proj-frame--bare');
         if (geo) fitName();
-        if (ctx.isCurrent() && shown === title && portrait.tagName === 'VIDEO') playVideo(portrait);
       });
       slots = [0, 1].map(function () {
         var media = el('img', { class: 'proj-photo', alt: '', decoding: 'async' });
@@ -536,21 +485,12 @@
       state();
       ctx.on(BDAY, 'fonts:late', function () { layout(ctx); place(shown, shown === title ? TITLE_R : slotFor(shown).ratio); });
       ctx.on(BDAY, 'reduced', function (d) { if (d && d.on) stopDust(); });
-      ctx.on(BDAY, 'visibility', function (d) {
-        if (d && !d.hidden) {
-          var av = activeVideo();
-          if (av && av.paused) playVideo(av);
-        }
-      });
-      ctx.on(document, 'pointerdown', function () {
-        var av = activeVideo();
-        if (av && av.paused) playVideo(av);
-      }, { passive: true });
-      if (portrait && portrait.tagName === 'VIDEO') playVideo(portrait);
       ctx.at(600, function () { light(1, rd ? 200 : 400); });
       ctx.at(1000, function () {
         fade(title, 1, rd ? 200 : 400);
-        if (portrait && portrait.tagName === 'VIDEO') playVideo(portrait);
+        if (portrait && portrait.tagName === 'VIDEO') {
+          portrait.play().catch(noop);
+        }
         BDAY.ui.say([BDAY.t('projector.starring'), BDAY.cfg.name].filter(Boolean).join(' '));
         startDust(ctx);
       });
