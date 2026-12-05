@@ -24,7 +24,7 @@ window.BDAY_CONFIG = {
   lights: "",            // what the sign spells at the big moment.
                          // "" = her name. Up to 20 letters; spaces allowed.
                          // Examples: "BAABYY", "HBD BABY". Two words can wrap to two lines.
-  portrait: "assets/images/portrait.mov",   // her picture for the "Starring" slide. "" = none
+  portrait: "./assets/images/portrait.mp4",   // her picture for the "Starring" slide. "" = none
 
   /* ---------- 2. Who it's from -------------------------------------------- */
   from: "",              // your name. "" = your name is never shown anywhere
@@ -51,8 +51,8 @@ window.BDAY_CONFIG = {
   // example line below, remove the // in front of it and change the file name.
   // To remove a photo, delete its line.
   photos: [
-    { src: "assets/images/video1.mov", caption: "" },
-    { src: "assets/images/video2.mov", caption: "" },
+    { src: "./assets/images/video1.mp4", caption: "" },
+    { src: "./assets/images/video2.mp4", caption: "" },
     // { src: "assets/images/photo3.jpg", caption: "" },
   ],
 

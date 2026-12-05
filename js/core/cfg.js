@@ -297,22 +297,42 @@
     it.promise = new Promise(function (resolve) {
       if (isVideo) {
         var v = document.createElement('video');
+        v.muted = true;
+        v.defaultMuted = true;
+        v.playsInline = true;
+        v.preload = 'metadata';
+        v.setAttribute('muted', '');
+        v.setAttribute('playsinline', '');
+        v.setAttribute('webkit-playsinline', '');
+        var doneMeta = false;
+        var cleanup = function () {
+          if (!v) return;
+          v.onloadedmetadata = v.onloadeddata = v.onerror = null;
+          try { v.removeAttribute('src'); v.load(); } catch (err) { /* ignore */ }
+          v = null;
+        };
         var fail = function () {
+          if (doneMeta) return;
+          doneMeta = true;
+          cleanup();
           if (it.status === 'loading') { it.status = 'failed'; addNote(noteKey, { file: e.src }); }
           resolve();
         };
         it.fail = fail;
-        v.onloadedmetadata = function () {
+        var onMeta = function () {
+          if (doneMeta || !v) return;
           var w = v.videoWidth, h = v.videoHeight;
-          v.onloadedmetadata = v.onerror = null;
-          v = null;
+          if (!w || !h) return;
+          doneMeta = true;
+          cleanup();
           if (it.status !== 'loading') { resolve(); return; }
-          if (!w || !h) { fail(); return; }
           it.status = 'ok';
           it.entry = { src: e.src, caption: it.caption, w: w, h: h, ratio: w / h, type: 'video' };
           resolve();
         };
-        v.onerror = function () { v.onloadedmetadata = v.onerror = null; v = null; fail(); };
+        v.onloadedmetadata = onMeta;
+        v.onloadeddata = onMeta;
+        v.onerror = fail;
         v.src = e.src;
         v.load();
       } else {
